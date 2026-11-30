@@ -20,7 +20,7 @@
             rgba(14, 81, 53, .42) 45%,
             rgba(14, 81, 53, .08) 100%
         ),
-        url('/images/ảnh lớn.jpg');
+        url('/images/anh-lon.jpg');
     background-position: center;
     background-size: cover;
 }
