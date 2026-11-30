@@ -12,6 +12,12 @@ function AuthProvider({ children }) {
 
     const restoreSession = async () => {
       try {
+        // Trang quản trị chuyển về đây kèm ?dang-xuat=1 sau khi đăng xuất: xóa luôn phiên đăng nhập của website.
+        if (new URLSearchParams(window.location.search).get('dang-xuat') === '1') {
+          await fetch(`${API_URL}/api/logout`, { method: 'POST', credentials: 'include' }).catch(() => {})
+          window.history.replaceState(null, '', window.location.pathname)
+          return
+        }
         const response = await fetch(`${API_URL}/api/me`, { credentials: 'include' })
         if (response.status === 401) return
 
