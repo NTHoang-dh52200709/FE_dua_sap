@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
+import { useShop } from '../shop/ShopContext'
 
 const navigation = [
   { label: 'Dừa sáp', path: '/dua-sap' },
@@ -16,6 +18,9 @@ function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeTheme, setActiveTheme] = useState('home')
+  const menuToggleRef = useRef(null)
+  const { currentUser } = useAuth()
+  const { itemCount } = useShop()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -23,7 +28,7 @@ function Navbar() {
       setIsScrolled(window.scrollY > 24)
 
       if (pathname !== '/') {
-        setActiveTheme(pathname.replace(/^\//, '') || 'home')
+        setActiveTheme(pathname.split('/')[1] || 'home')
         return
       }
 
@@ -54,6 +59,19 @@ function Navbar() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!isMenuOpen) return undefined
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      setIsMenuOpen(false)
+      menuToggleRef.current?.focus()
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isMenuOpen])
+
   const headerClassName = [
     'site-header',
     'sticky-top',
@@ -72,29 +90,18 @@ function Navbar() {
             <img className="brand-logo" src="/images/logo.svg" alt="" aria-hidden="true" />
             <span className="brand-name"><strong>DỪA SÁP</strong><small>TRÀ VINH</small></span>
           </NavLink>
-          <button
-            className="navbar-toggler d-lg-none"
-            type="button"
-            aria-controls="mainNavigation"
-            aria-expanded={isMenuOpen}
-            aria-label="Mở điều hướng"
-            onClick={() => setIsMenuOpen(true)}
-          >
-            <i className="bi bi-list" aria-hidden="true" />
-          </button>
           <div
             className={`offcanvas offcanvas-end offcanvas-lg${isMenuOpen ? ' show' : ''}`}
             tabIndex="-1"
             id="mainNavigation"
             aria-labelledby="mainNavigationLabel"
-            aria-hidden={!isMenuOpen}
           >
             <div className="offcanvas-header d-lg-none">
               <h2 className="offcanvas-title" id="mainNavigationLabel">Điều hướng</h2>
               <button type="button" className="btn-close" aria-label="Đóng điều hướng" onClick={() => setIsMenuOpen(false)} />
             </div>
             <ul className="navbar-nav ms-auto">
-              {navigation.map((item) => {
+              {navigation.filter((item) => item.path !== '/san-pham').map((item) => {
                 const sectionId = item.path.slice(1)
                 const isActiveHomeSection = pathname === '/' && activeTheme === sectionId
 
@@ -112,7 +119,47 @@ function Navbar() {
                   </li>
                 )
               })}
+              <li className="nav-item account-nav-item">
+                <NavLink
+                  className={({ isActive }) => `account-nav-link${isActive ? ' active' : ''}`}
+                  to="/tai-khoan"
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-label={currentUser ? `Tài khoản của ${currentUser.fullName}` : 'Đăng nhập hoặc đăng ký'}
+                >
+                  <i className="bi bi-person-circle" aria-hidden="true" />
+                  <span>{currentUser?.fullName || 'Tài khoản'}</span>
+                </NavLink>
+              </li>
             </ul>
+          </div>
+          <div className="nav-actions">
+            <NavLink
+              className={({ isActive }) => `nav-shop-link${isActive || (pathname === '/' && activeTheme === 'san-pham') ? ' active' : ''}`}
+              to="/san-pham"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <i className="bi bi-shop" aria-hidden="true" />
+              <span>Mua hàng</span>
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => `nav-cart-link${isActive ? ' active' : ''}`}
+              to="/gio-hang"
+              aria-label={`Giỏ hàng, ${itemCount} sản phẩm`}
+            >
+              <i className="bi bi-bag" aria-hidden="true" />
+              {itemCount > 0 && <span className="nav-cart-count">{itemCount > 99 ? '99+' : itemCount}</span>}
+            </NavLink>
+            <button
+              ref={menuToggleRef}
+              className="navbar-toggler d-lg-none"
+              type="button"
+              aria-controls="mainNavigation"
+              aria-expanded={isMenuOpen}
+              aria-label="Mở điều hướng"
+              onClick={() => setIsMenuOpen(true)}
+            >
+              <i className="bi bi-list" aria-hidden="true" />
+            </button>
           </div>
           {isMenuOpen && (
             <div

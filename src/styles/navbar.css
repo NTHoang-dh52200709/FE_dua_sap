@@ -228,3 +228,64 @@
     gap: 1rem;
   }
 }
+
+/* ---------- Cải thiện thanh điều hướng ---------- */
+.nav-link {
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.nav-shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  height: 42px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-standard), transform var(--transition-standard);
+}
+
+.nav-shop-link:hover,
+.nav-shop-link.active {
+  background: var(--earth);
+  color: var(--white);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .offcanvas-lg .navbar-nav { gap: .5rem; }
+  .nav-link { font-size: .74rem; }
+  .nav-shop-link span { display: none; }
+  .nav-shop-link { width: 42px; padding: 0; justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .nav-shop-link span { display: none; }
+  .nav-shop-link { width: 42px; padding: 0; justify-content: center; }
+}
+
+.section-eyebrow {
+  font-size: .8rem;
+}
+
+.home-hero .section-eyebrow {
+  color: #F3E7C4;
+}
+
+.account-nav-link { white-space: nowrap; }
+
+.account-nav-link span {
+  display: inline-block;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

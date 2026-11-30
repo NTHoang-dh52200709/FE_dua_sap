@@ -1,0 +1,62 @@
+
+/* ---------- Hộp thoại xác nhận ---------- */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(10, 30, 20, .55);
+  animation: confirm-fade .15s ease-out;
+}
+
+.confirm-dialog {
+  width: min(440px, 100%);
+  padding: 1.75rem 1.5rem 1.25rem;
+  border-radius: 16px;
+  background: #fff;
+  color: #18231D;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  animation: confirm-pop .18s ease-out;
+}
+
+.confirm-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: .75rem;
+  border-radius: 50%;
+  background: rgba(14, 81, 53, .1);
+  color: #0E5135;
+  font-size: 1.6rem;
+}
+.confirm-icon.danger { background: rgba(168, 50, 31, .12); color: #a8321f; }
+
+.confirm-dialog h2 { margin: 0 0 .5rem; color: #18231D; font-size: 1.25rem; font-weight: 700; }
+.confirm-dialog p { margin: 0 0 1.25rem; color: #5b675f; line-height: 1.55; white-space: pre-line; }
+
+.confirm-actions { display: flex; gap: .75rem; }
+.confirm-btn {
+  flex: 1;
+  padding: .65rem 1rem;
+  border: 1px solid #0E5135;
+  border-radius: 10px;
+  background: #fff;
+  color: #0E5135;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.confirm-btn:hover { background: rgba(14, 81, 53, .08); }
+.confirm-btn.solid { background: #0E5135; color: #fff; }
+.confirm-btn.solid:hover { background: #287A50; }
+.confirm-btn.danger { border-color: #a8321f; background: #a8321f; color: #fff; }
+.confirm-btn.danger:hover { background: #8a2818; }
+.confirm-btn:focus-visible { outline: 3px solid rgba(40, 122, 80, .45); outline-offset: 2px; }
+
+@keyframes confirm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes confirm-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }

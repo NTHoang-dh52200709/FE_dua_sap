@@ -9,11 +9,18 @@ import './styles/navbar.css'
 import './styles/sections.css'
 import './styles/responsive.css'
 import './styles/detail.css'
+import './styles/account.css'
+import './styles/shop.css'
+import './styles/profile.css'
+import './styles/confirm.css'
 import './index.css'
 import App from './App.jsx'
+import { ConfirmProvider } from './confirm.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ConfirmProvider>
+      <App />
+    </ConfirmProvider>
   </StrictMode>,
 )

@@ -1,0 +1,85 @@
+/* ---------- Trang hồ sơ khi đã đăng nhập ---------- */
+.profile-page {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: 20px;
+  background: var(--forest);
+  color: var(--white);
+}
+
+.profile-hero .account-avatar { margin: 0; flex: 0 0 auto; }
+.profile-hero-text { flex: 1 1 220px; }
+.profile-hero-text h1 { margin: .2rem 0; color: var(--white); font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.profile-hero-text p { margin: 0; color: var(--white-soft); }
+.profile-hero .section-eyebrow { color: #F3E7C4; }
+.profile-hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.profile-hero .shop-button {
+  border-color: rgba(255, 255, 255, .45);
+  background: transparent;
+  color: var(--white);
+}
+.profile-hero .shop-button:hover:not(:disabled) { background: rgba(255, 255, 255, .14); color: var(--white); }
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.profile-stat i { color: var(--gold); font-size: 1.4rem; }
+.profile-stat strong { color: var(--forest); font-size: 1.7rem; line-height: 1.2; }
+.profile-stat span { color: var(--muted); font-size: .9rem; }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: start;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.profile-card h2 { margin: 0; color: var(--forest); font-size: 1.4rem; }
+.profile-card-hint { margin: -.5rem 0 0; color: var(--muted); font-size: .9rem; }
+.profile-card .shop-button { align-self: flex-start; }
+.profile-card input:disabled { background: rgba(24, 35, 29, .05); color: var(--muted); }
+.shop-alert.success { background: rgba(40, 122, 80, .12); border-color: rgba(40, 122, 80, .4); color: var(--forest); }
+
+@media (max-width: 767.98px) {
+  .profile-stats { grid-template-columns: 1fr; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-hero { padding: 1.25rem; }
+}
+
+.profile-hero .account-avatar {
+  background: var(--gold);
+  color: var(--white);
+}

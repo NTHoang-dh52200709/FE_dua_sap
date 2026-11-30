@@ -1,6 +1,8 @@
+// Dữ liệu dự phòng khi chưa kết nối được backend. Giá, tồn kho lấy từ API /api/products.
 const productsData = [
   {
     index: '01',
+    slug: 'dua-sap-tuoi',
     name: 'Dừa sáp tươi',
     badge: 'Nguyên bản',
     category: 'Tươi sống',
@@ -11,6 +13,7 @@ const productsData = [
   },
   {
     index: '02',
+    slug: 'dua-sap-soi',
     name: 'Dừa sáp sợi',
     badge: 'Thủ công',
     category: 'Sơ chế',
@@ -20,6 +23,7 @@ const productsData = [
   },
   {
     index: '03',
+    slug: 'keo-dua-sap',
     name: 'Kẹo dừa sáp',
     badge: 'Quà nhỏ',
     category: 'Quà tặng',
@@ -29,6 +33,7 @@ const productsData = [
   },
   {
     index: '04',
+    slug: 'banh-dua-sap',
     name: 'Bánh dừa sáp',
     badge: 'Bếp địa phương',
     category: 'Ẩm thực',
@@ -38,7 +43,8 @@ const productsData = [
   },
   {
     index: '05',
-    name: 'Đồ uống',
+    slug: 'do-uong-dua-sap',
+    name: 'Đồ uống dừa sáp',
     badge: 'Mát lành',
     category: 'Đồ uống',
     shortDescription: "Sinh tố và các thức uống pha cùng sữa khai thác độ sánh mềm của cơm dừa sáp. Có thể biến tấu với trái cây, đá và mức ngọt phù hợp khẩu vị.",
@@ -47,6 +53,7 @@ const productsData = [
   },
   {
     index: '06',
+    slug: 'qua-tang-dac-san',
     name: 'Quà tặng đặc sản',
     badge: 'Trà Vinh',
     category: 'Quà tặng',

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CONTACT } from './ShopPolicies'
 
 const footerNavigation = [
   { label: 'Dừa sáp', path: '/dua-sap' },
@@ -23,7 +24,7 @@ function Footer() {
               <small>TRÀ VINH</small>
             </span>
           </Link>
-          <p className="footer-copy">Website giới thiệu và quảng bá giá trị dừa sáp Trà Vinh.</p>
+          <p className="footer-copy">Giới thiệu giá trị và cung cấp đặc sản dừa sáp Trà Vinh.</p>
         </div>
         <div>
           <p className="footer-kicker">Điều hướng</p>
@@ -33,6 +34,17 @@ function Footer() {
                 <Link to={item.path}>{item.label}</Link>
               </li>
             ))}
+          </ul>
+        </div>
+        <div>
+          <p className="footer-kicker">Mua hàng</p>
+          <ul className="footer-links">
+            <li><Link to="/san-pham">Cửa hàng</Link></li>
+            <li><Link to="/gio-hang">Giỏ hàng</Link></li>
+            <li><Link to="/don-hang">Tra cứu đơn hàng</Link></li>
+            <li><Link to="/tai-khoan">Tài khoản</Link></li>
+            <li><a href={CONTACT.phoneHref}><i className="bi bi-telephone" aria-hidden="true" /> {CONTACT.phone}</a></li>
+            <li><a href={CONTACT.zaloHref} target="_blank" rel="noreferrer"><i className="bi bi-chat-dots" aria-hidden="true" /> Zalo {CONTACT.zalo}</a></li>
           </ul>
         </div>
         <div>

@@ -8,7 +8,7 @@ import ScienceDiagram from '../components/ScienceDiagram'
 import Timeline from '../components/Timeline'
 import foodData from '../data/foodData'
 import geographicData from '../data/geographicData'
-import productsData from '../data/productsData'
+import { useShop } from '../shop/ShopContext'
 import timelineData from '../data/timelineData'
 import { storyCopy, landFeatures, farmerRoles, comparisonCopy, regularSteps, waxSteps } from '../data/editorialData'
 
@@ -23,6 +23,7 @@ const coconutTraits = [
 function Home() {
   const [selectedFood, setSelectedFood] = useState(foodData[0])
   const [isFoodModalOpen, setIsFoodModalOpen] = useState(false)
+  const { products } = useShop()
 
   const openFoodDetails = (food) => {
     setSelectedFood(food)
@@ -41,12 +42,12 @@ function Home() {
             {storyCopy.hero}
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#trai-dua">
+            <Link className="btn btn-primary" to="/san-pham">
+              Mua dừa sáp <i className="bi bi-bag" aria-hidden="true" />
+            </Link>
+            <a className="btn btn-outline-light" href="#trai-dua">
               Khám phá câu chuyện <i className="bi bi-arrow-down-right" aria-hidden="true" />
             </a>
-            <Link className="btn btn-outline-light" to="/san-pham">
-              Xem sản phẩm <i className="bi bi-arrow-up-right" aria-hidden="true" />
-            </Link>
           </div>
         </div>
         <a className="scroll-cue" href="#trai-dua" aria-label="Cuộn đến phần Trái dừa">
@@ -288,9 +289,15 @@ function Home() {
             <p className="product-intro">{storyCopy.products}</p>
           </div>
           <div className="product-showcase">
-            {productsData.map((product) => (
-              <ProductCard key={product.name} product={product} />
+            {products.map((product) => (
+              <ProductCard key={product.slug} product={product} />
             ))}
+          </div>
+          <div className="product-section-cta">
+            <Link className="btn btn-primary" to="/san-pham">
+              Vào cửa hàng <i className="bi bi-bag" aria-hidden="true" />
+            </Link>
+            <Link className="product-section-link" to="/don-hang">Tra cứu đơn hàng</Link>
           </div>
         </div>
       </section>
